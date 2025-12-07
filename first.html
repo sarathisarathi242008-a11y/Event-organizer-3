@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Organizer - User Info</title>
+<style>
+body{font-family:Poppins,sans-serif;margin:0;background:#f9fafb;text-align:center;}
+header{background:linear-gradient(90deg,#ff7e5f,#feb47b);color:white;padding:20px;}
+main{margin:30px auto;max-width:400px;text-align:left;}
+label{display:block;margin:10px 0 5px;}
+input{width:100%;padding:10px;margin-bottom:10px;border-radius:5px;border:1px solid #ccc;}
+button{padding:12px 15px;margin-top:15px;width:100%;font-size:16px;border:none;border-radius:8px;background:#ff7e5f;color:white;cursor:pointer;}
+button:hover{background:#feb47b;}
+</style>
+</head>
+<body>
+<header>
+<h1>🎉 Event Organizer - Enter Your Info</h1>
+</header>
+<main>
+<label for="name">Full Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label for="date">Event Date</label>
+<input type="date" id="date">
+
+<label for="time">Event Time</label>
+<input type="time" id="time">
+
+<label for="phone">Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter your phone number">
+
+<button onclick="saveInfo()">Next → Event Selection</button>
+</main>
+
+<script>
+function saveInfo(){
+  const name=document.getElementById('name').value;
+  const date=document.getElementById('date').value;
+  const time=document.getElementById('time').value;
+  const phone=document.getElementById('phone').value;
+
+  if(!name || !date || !time || !phone){
+    alert('Please fill all fields');
+    return;
+  }
+
+  const userInfo={name,date,time,phone};
+  localStorage.setItem('userInfo',JSON.stringify(userInfo));
+
+  // Redirect to event selection page
+  window.location.href='index.html';
+}
+</script>
+</body>
+</html>
